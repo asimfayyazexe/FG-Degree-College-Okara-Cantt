@@ -162,6 +162,76 @@ const setupVideoPlayers = () => {
   });
 };
 
+// Event Gallery Lightbox
+const setupGalleryLightbox = () => {
+  const galleryItems = Array.from(document.querySelectorAll(".event-gallery .gallery-card-main"));
+  const lightbox = document.querySelector("[data-gallery-lightbox]");
+  if (!galleryItems.length || !lightbox) return;
+
+  const lightboxImage = lightbox.querySelector("[data-gallery-lightbox-image]");
+  const caption = lightbox.querySelector("[data-gallery-lightbox-caption]");
+  const closeButton = lightbox.querySelector("[data-gallery-close]");
+  const previousButton = lightbox.querySelector("[data-gallery-previous]");
+  const nextButton = lightbox.querySelector("[data-gallery-next]");
+  let activeIndex = 0;
+  let returnFocus;
+
+  const setActiveImage = (index) => {
+    activeIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[activeIndex];
+    const image = item.querySelector(".gallery-image");
+    const title = item.parentElement?.querySelector(".gallery-subheading")?.textContent.trim() || image?.alt || "Gallery image";
+    if (!image || !lightboxImage || !caption) return;
+
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt === "Broken" ? title : image.alt;
+    caption.textContent = title;
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.add("hidden");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("gallery-lightbox-open");
+    returnFocus?.focus();
+  };
+
+  const openLightbox = (index, trigger) => {
+    returnFocus = trigger;
+    setActiveImage(index);
+    lightbox.classList.remove("hidden");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("gallery-lightbox-open");
+    closeButton?.focus();
+  };
+
+  galleryItems.forEach((item, index) => {
+    const title = item.parentElement?.querySelector(".gallery-subheading")?.textContent.trim() || "gallery image";
+    item.setAttribute("role", "button");
+    item.setAttribute("tabindex", "0");
+    item.setAttribute("aria-label", `View enlarged image: ${title}`);
+    item.addEventListener("click", () => openLightbox(index, item));
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(index, item);
+      }
+    });
+  });
+
+  closeButton?.addEventListener("click", closeLightbox);
+  previousButton?.addEventListener("click", () => setActiveImage(activeIndex - 1));
+  nextButton?.addEventListener("click", () => setActiveImage(activeIndex + 1));
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.classList.contains("hidden")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") setActiveImage(activeIndex - 1);
+    if (event.key === "ArrowRight") setActiveImage(activeIndex + 1);
+  });
+};
+
 // Program Tabs
 const setupProgramTabs = () => {
   const buttons = Array.from(document.querySelectorAll("[data-program-tab]"));
@@ -242,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupHeroSlider();
   setupAffiliationSlider();
   setupVideoPlayers();
+  setupGalleryLightbox();
   setupProgramTabs();
   setupContactForm();
 });

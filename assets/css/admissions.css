@@ -279,7 +279,7 @@ h6 {
   font-size: 1.125rem;
   line-height: 1.625;
   font-weight: 500;
-  color: var(--mint-color);
+  color: var(--soft-white-color);
 }
 
 .footer-map-icon {
@@ -373,7 +373,7 @@ h6 {
   line-height: 1.333;
   font-weight: 700;
   letter-spacing: 0;
-  color: var(--accent-color);
+  color: var(--soft-white-color);
   text-transform: uppercase;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
