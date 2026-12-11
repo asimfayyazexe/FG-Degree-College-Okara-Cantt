@@ -1275,12 +1275,12 @@ margin-bottom: 2rem;
 .board-card-top {
 margin-bottom: 2rem;
   display: inline-flex;
-  height: 6rem;
-  width: 6rem;
+  height: 8rem;
+  width: 8rem;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 50%;
   background-color: var(--color-white);
   padding: 0.75rem;
   box-shadow: 0 10px 15px -3px var(--color-romeo), 0 4px 6px -4px var(--color-romeo);
